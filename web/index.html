@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UN 회원국의 대륙별 분포를 영상과 인터랙티브 지도로 살펴보세요.">
+  <title>UN 대륙별 국가 지도</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="globe" aria-hidden="true"></span>
+        <span>UN 세계 지도</span>
+      </a>
+      <nav aria-label="콘텐츠">
+        <a class="nav-link" href="#video" data-view="video" aria-current="location">영상</a>
+        <a class="nav-link" href="#map" data-view="map">지도</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="video" aria-labelledby="video-heading">
+      <div class="section-heading">
+        <h1 id="video-heading">UN 대륙별 국가 지도</h1>
+        <p>대륙별로 펼쳐지는 UN 회원국 지도를 영상으로 살펴보세요.</p>
+      </div>
+
+      <div class="player">
+        <video id="world-video" controls playsinline preload="metadata" poster="assets/poster.jpg" aria-label="UN 대륙별 국가 지도 모션그래픽">
+          <source src="assets/world-map.mp4" type="video/mp4">
+          <a href="assets/world-map.mp4">MP4 파일 열기</a>
+        </video>
+        <p id="video-error" class="video-error" role="status" hidden>
+          영상을 재생할 수 없습니다. <a href="assets/world-map.mp4">MP4 파일 열기</a>
+        </p>
+        <div id="video-tools" class="player-tools" hidden>
+          <div class="seek-controls" aria-label="재생 위치">
+            <button type="button" data-seek="start">처음부터</button>
+            <button type="button" data-seek="-10" aria-label="10초 뒤로">−10초</button>
+            <button type="button" data-seek="10" aria-label="10초 앞으로">+10초</button>
+          </div>
+          <label class="speed-control">
+            <span>재생 속도</span>
+            <select id="playback-rate">
+              <option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" aria-labelledby="map-heading" hidden>
+      <div class="section-heading map-heading">
+        <div>
+          <h1 id="map-heading">대륙별 지도 탐색</h1>
+          <p>대륙을 선택하거나 국가 이름으로 검색해 보세요.</p>
+        </div>
+        <a href="map.html" target="_blank" rel="noopener">새 탭에서 지도 열기</a>
+      </div>
+      <div class="map-frame">
+        <iframe id="map-frame" title="UN 대륙별 인터랙티브 국가 지도"></iframe>
+      </div>
+    </section>
+    <noscript><p><a href="map.html">인터랙티브 지도 열기</a></p></noscript>
+  </main>
+</body>
+</html>
